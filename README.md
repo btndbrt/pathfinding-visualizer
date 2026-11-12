@@ -1,36 +1,47 @@
-# java_template
+# Pathfinding Visualizer
 
-A minimal Maven starter for Java projects: compiles, runs, tests, and builds a runnable jar.
+A Java desktop application that visualizes how pathfinding algorithms work on an editable grid.
+
+Status: in development
+
+## Features
+
+- Supported algorithms: BFS, DFS and Dijkstra
+- Grid types: square and hexagonal
+- Cell types: wall, swamp (costs 5) and one-way
+- Editable grid: draw cells with the mouse, move the start and goal, rotate one-way cells
+- Step-by-step animation: start, stop, pause, step or control the speed of the search
+- Results: highlight the path found; show path length, cost and number of processed cells
+- Save and load: grids are stored as `.grid` files
+
+## Algorithms
+
+| Algorithm                  | What does it find?                                                 |
+|----------------------------|--------------------------------------------------------------------|
+| Breadth-first search (BFS) | The path with the fewest steps. It ignores the costs of the cells. |
+| Depth-first search (DFS)   | Some path that is usually neither the shortest nor the cheapest. It ignores the costs of the cells. |
+| Dijkstra                   | The cheapest path.                                                 |
 
 ## Requirements
 
 - JDK 21 (check with `java -version`)
 - Maven 3.9+ (check with `mvn -version`)
 
+## Build and run
+
+```bash
+mvn package
+java -jar target/*.jar
+```
+
 ## Usage
 
-| Task | Command |
-|------|---------|
-| Run during development | `mvn -q compile exec:java` |
-| Run tests | `mvn test` |
-| Build the jar (also runs tests) | `mvn package` |
-| Run the built jar | `java -jar target/*.jar` |
-| Build and run in one go | `mvn package && java -jar target/*.jar` |
-| Clean build output | `mvn clean` |
+TODO
 
-## Project structure
+## Design
 
-```
-.
-├── pom.xml
-└── src
-    ├── main/java/btndbrt/Main.java       # entry point
-    └── test/java/btndbrt/MainTest.java   # JUnit 5 tests
-```
+The program uses a Swing graphical user interface. The grid types, cell types and algorithms are completely independent from each other. This way each algorithm works without changes on both grid types and every cell type. The visualization is drawn with the `Graphics` class. Grids are saved using Java serialization.
 
-## Starting a new project from this template
+## Tests
 
-1. On GitHub, click **Use this template → Create a new repository**, then clone the new repo.
-2. In `pom.xml`, change `artifactId` (and `groupId` if needed).
-3. If you rename the package or main class, update the `exec.mainClass` property in `pom.xml` and move the folders under `src/main/java` and `src/test/java` to match.
-4. Replace this README with a description of the new project.
+TODO
