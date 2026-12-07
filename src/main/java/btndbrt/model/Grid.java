@@ -6,10 +6,13 @@ import java.util.List;
 
 /** A rectangular grid of cells with a start and a goal; the subclasses decide which cells are neighbours. */
 public abstract class Grid implements Serializable {
-    /** Allowed grid size (columns and rows). */
+    /** The smallest allowed number of columns. */
     public static final int MIN_WIDTH = 5;
+    /** The largest allowed number of columns. */
     public static final int MAX_WIDTH = 60;
+    /** The smallest allowed number of rows. */
     public static final int MIN_HEIGHT = 5;
+    /** The largest allowed number of rows. */
     public static final int MAX_HEIGHT = 40;
 
     /** The cells, row by row: cells.get(row).get(col). */
