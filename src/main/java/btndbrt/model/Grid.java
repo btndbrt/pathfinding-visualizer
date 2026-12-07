@@ -85,6 +85,41 @@ public abstract class Grid implements Serializable {
         return p.equals(startPos) || p.equals(goalPos);
     }
 
+    /** Checks that a loaded grid is consistent: allowed size, every cell present, correct arrows, valid start and goal. */
+    public boolean isValid() {
+        if (width < MIN_WIDTH || width > MAX_WIDTH || height < MIN_HEIGHT || height > MAX_HEIGHT) {
+            return false;
+        }
+        if (cells == null || cells.size() != height) {
+            return false;
+        }
+        int directionCount = createDirection().getMaxDirId();
+        for (List<Cell> cellRow : cells) {
+            if (cellRow == null || cellRow.size() != width) {
+                return false;
+            }
+            for (Cell cell : cellRow) {
+                if (cell == null || cell.getType() == null) {
+                    return false;
+                }
+                Direction direction = cell.getDirection();
+                if (cell.getType() == CellType.DIRECTIONAL) {
+                    if (direction == null || direction.getMaxDirId() != directionCount
+                            || direction.getCurrentIdx() < 0 || direction.getCurrentIdx() >= directionCount) {
+                        return false;
+                    }
+                } else if (direction != null) {
+                    return false;
+                }
+            }
+        }
+        if (startPos == null || goalPos == null || !isInside(startPos) || !isInside(goalPos)
+                || startPos.equals(goalPos)) {
+            return false;
+        }
+        return getCell(startPos).getType() == CellType.NORMAL && getCell(goalPos).getType() == CellType.NORMAL;
+    }
+
     // ----- Editing (UC2 - UC5) -----
 
     /** Changes the type of a cell, except the start and the goal; returns true if the grid changed. */
